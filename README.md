@@ -5,7 +5,7 @@ Statická jednostránková prezentace GD Druckguss s.r.o. (tlakové lití zinku,
 - `index.html` – celá stránka (HTML + CSS + JS v jednom souboru)
 - `assets/docs/` – certifikáty ISO 9001 a ISO 14001 v CZ/DE/EN (odkaz ke stažení se mění podle jazyka webu)
 - `assets/` – favicon (převzatý ze starého webu), fotky, ikony, loga (SVG), hero video (`hero.mp4`, smyčka, bez zvuku) + poster
-- Jazyky CZ / DE / EN – přepínač v navigaci a patičce, přímý odkaz přes `#de` / `#en`
+- Jazyky CZ / DE / EN – přepínač v navigaci a patičce, přímý odkaz přes `#de` / `#en` (bez hashe vždy čeština)
 
 ## Před spuštěním doplnit
 - (adresa a IČO doplněny z certifikátů)

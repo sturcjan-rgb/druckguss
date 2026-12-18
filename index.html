@@ -222,7 +222,8 @@ section{position:relative}
 .fx .ln.in{background-size:100% 1px}
 .fx .bar::before{transform:scaleX(0);transition:transform 1.1s var(--ease) calc(var(--d,0s) + .15s)}
 .fx .bar.in::before{transform:none}
-.fx .split .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.12em;margin-bottom:-.12em}
+.fx .split .w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .12em .14em;margin:0 -.12em -.14em}
+.fx .split.done .w{overflow:visible}
 .fx .split .w>span{display:inline-block;transform:translateY(110%);transition:transform 1s var(--ease) calc(var(--i,0) * 60ms + var(--d,0s))}
 .fx .split.in .w>span{transform:none}
 .fx .hero__bg{animation:heroZoom 2.6s var(--ease) both}
@@ -605,8 +606,7 @@ function setLang(lang){
   document.querySelectorAll('[data-doc]').forEach(a=>{a.href=`assets/docs/${a.dataset.doc}-${lang}.pdf`;a.setAttribute('download',`GD-Druckguss_${DOC_NAME[lang]}_${a.dataset.doc.toUpperCase()}_${lang.toUpperCase()}.pdf`);a.title=t[200];});
   document.querySelectorAll('[data-lang-switch] button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.lang===lang));
   window.afterLang();
-  try{ localStorage.setItem('gd-lang', lang); }catch(e){}
-  if(location.hash.slice(1)!==lang && LANGS.includes(location.hash.slice(1)||'') ) history.replaceState(null,'','#'+lang);
+  if(setLang.ready){ try{ history.replaceState(null,'', lang==='cz' ? location.pathname+location.search : '#'+lang); }catch(e){} }
 }
 
 document.querySelectorAll('[data-lang-switch]').forEach(box=>{
@@ -621,8 +621,9 @@ document.querySelectorAll('[data-lang-switch]').forEach(box=>{
 
 let initial='cz';
 const h=location.hash.slice(1);
-if(LANGS.includes(h)) initial=h; else { try{ initial=localStorage.getItem('gd-lang')||'cz'; }catch(e){} }
+if(LANGS.includes(h)) initial=h;
 setLang(initial);
+setLang.ready=true;
 
 // sticky nav shadow + mobile menu
 const nav=document.querySelector('.nav'), toggle=document.querySelector('.nav__toggle');
@@ -684,6 +685,7 @@ if(fx){
   const io=new IntersectionObserver(entries=>entries.forEach(e=>{
     if(!e.isIntersecting) return;
     e.target.classList.add('in'); io.unobserve(e.target);
+    if(e.target.classList.contains('split')) setTimeout(()=>e.target.classList.add('done'),2200);
     $$('[data-count]',e.target).concat(e.target.matches('[data-count]')?[e.target]:[]).forEach(countUp);
   }),{rootMargin:'0px 0px -8% 0px',threshold:0.12});
   $$('.rv, .bar, .split, [data-count]').forEach(el=>io.observe(el));
