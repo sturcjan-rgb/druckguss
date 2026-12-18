@@ -3,12 +3,13 @@
 Statická jednostránková prezentace GD Druckguss s.r.o. (tlakové lití zinku, Vodňany) postavená podle finálního návrhu ve Figmě (`druckguss-finale`).
 
 - `index.html` – celá stránka (HTML + CSS + JS v jednom souboru)
+- `assets/docs/` – certifikáty ISO 9001 a ISO 14001 v CZ/DE/EN (odkaz ke stažení se mění podle jazyka webu)
 - `assets/` – fotky, ikony, loga (SVG), hero video (`hero.mp4`, smyčka, bez zvuku) + poster
 - Jazyky CZ / DE / EN – přepínač v navigaci a patičce, přímý odkaz přes `#de` / `#en`
 
 ## Před spuštěním doplnit
-- `[č. p.]` v adrese, `IČO [DOPLNIT]`
-- Odkazy Kariéra, ISO 9001, ISO 14001, Technický list, GDPR (zatím `#`)
+- (adresa a IČO doplněny z certifikátů)
+- Odkazy Kariéra, Technický list, GDPR (zatím `#`)
 - Obrázky v `assets/` jsou v rozlišení 1× – nahradit exporty 2× z Figmy (stejné názvy souborů)
 
 ## Efekty
