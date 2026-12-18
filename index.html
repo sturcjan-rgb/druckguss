@@ -32,7 +32,7 @@ section{position:relative}
 .sec-head--wide{max-width:900px}
 
 /* lists */
-.list li{border-top:1px solid var(--line);padding:13px 0;font-size:16px;line-height:24px}
+.list li{padding:13px 0;font-size:16px;line-height:24px}
 .list--lg li{font-size:18px;line-height:28px;padding:11px 0}
 
 /* two-column layout */
@@ -61,7 +61,9 @@ section{position:relative}
 
 /* ---------- HERO ---------- */
 .hero{padding-bottom:0}
-.hero__photo{position:absolute;inset:0 0 84px 0;background:#0b0c0e url(assets/hero.jpg) center bottom/cover no-repeat}
+.hero__photo{position:absolute;inset:0 0 84px 0;background:#0b0c0e;overflow:hidden}
+.hero__bg{position:absolute;top:-60px;left:0;width:100%;height:calc(100% + 60px);object-fit:cover;object-position:center;display:block;will-change:transform;background:#0b0c0e}
+.hero__photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,12,14,.25),rgba(11,12,14,0) 45%)}
 .hero__content{position:relative;text-align:center;color:#fff;padding:96px var(--pad) 0;min-height:520px}
 .badge{display:inline-block;background:var(--blue);color:#fff;border-radius:16px;padding:8px 20px;font-size:12px;line-height:16px;font-weight:700;letter-spacing:.35px;text-transform:uppercase}
 .hero h1{font-size:80px;line-height:88px;font-weight:600;letter-spacing:-1.6px;max-width:700px;margin:36px auto 0}
@@ -81,7 +83,7 @@ section{position:relative}
 .step__icon{height:230px;display:flex;align-items:flex-start}
 .step__icon img{width:384px;max-width:100%;mix-blend-mode:multiply}
 .step__num{display:block;margin-top:24px;font-size:12px;line-height:16px;font-weight:600;letter-spacing:.35px;color:var(--blue)}
-.step__body{margin-top:8px;border-top:2px solid var(--blue);padding-top:16px}
+.step__body{margin-top:8px;padding-top:18px;--bh:2px}
 .step__body h3{font-size:22px;line-height:28px;font-weight:600;letter-spacing:-.25px;margin-bottom:16px}
 
 /* ---------- MATERIÁL ---------- */
@@ -96,26 +98,27 @@ section{position:relative}
 /* ---------- TECHNOLOGIE ---------- */
 .tech{padding:89px 0 120px}
 .tech__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:64px}
-.tech__card{background:var(--bg-soft);border-top:3px solid var(--blue);padding:27px 32px 31px;min-height:305px}
+.tech__card{background:var(--bg-soft);padding:30px 32px 31px;--bh:3px;min-height:305px}
 .tech__label{display:block;font-size:14px;line-height:20px;font-weight:600;letter-spacing:.85px;color:var(--blue-dark);text-transform:uppercase}
 .tech__big{display:block;font-size:88px;line-height:92px;font-weight:700;letter-spacing:-2.5px;margin-top:11px}
 .tech__desc{font-size:18px;line-height:28px;max-width:305px;margin-top:2px}
 .tech__card .list{margin-top:23px}
-.tech__card .list--dark li{border-top-color:#485761}
+.tech__card .list--dark li{--lc:#485761}
 
 /* ---------- PHOTO BAND ---------- */
-.band{height:461px;background:#050505 url(assets/forma.jpg) center/cover no-repeat}
+.band{height:461px;background:#050505;position:relative;overflow:hidden}
+.band__bg{position:absolute;inset:-110px 0;background:url(assets/forma.jpg) center/cover no-repeat;will-change:transform}
 
 /* ---------- PŘEDNOSTI ---------- */
 .prednosti{padding:120px 0}
 .adv{display:grid;grid-template-columns:repeat(5,1fr);gap:24px;margin-top:64px}
-.adv li{border-top:2px solid var(--blue)}
+.adv li{padding-top:2px;--bh:2px}
 .adv b{display:block;margin-top:20px;font-size:24px;line-height:16px;font-weight:700;letter-spacing:.35px;color:var(--blue)}
 .adv p{margin-top:40px;font-size:20px;line-height:26px;font-weight:600;letter-spacing:-.2px}
 
 /* ---------- FORMY ---------- */
 .formy{padding:120px 0}
-.numlist li{display:flex;gap:18px;border-top:1px solid var(--line);padding:13px 0;font-size:16px;line-height:24px}
+.numlist li{display:flex;gap:18px;padding:13px 0;font-size:16px;line-height:24px}
 .numlist i{font-style:normal;font-size:12px;font-weight:500;letter-spacing:.35px;color:var(--blue);min-width:13px}
 
 /* ---------- POVRCHY ---------- */
@@ -123,7 +126,7 @@ section{position:relative}
 .povrchy .lead,.kvalita .lead{margin-top:20px}
 .povrchy__img{width:281px;margin-top:20px}
 .finish{display:grid;grid-template-columns:1fr 1fr;gap:24px}
-.finish__card{background:var(--bg-soft);border-top:2px solid var(--blue);padding:28px 32px 34px}
+.finish__card{background:var(--bg-soft);padding:30px 32px 34px;--bh:2px}
 .finish__card h3{font-size:22px;line-height:28px;font-weight:600;letter-spacing:-.25px;margin-bottom:20px;max-width:295px}
 .finish__note{margin-top:22px;font-size:16px;line-height:24px}
 
@@ -140,12 +143,12 @@ section{position:relative}
 .vyzkum .eyebrow{color:#fff}
 .vyzkum__claim{font-size:28px;line-height:36px;font-weight:600;letter-spacing:-.4px;max-width:550px}
 .vyzkum__text{font-size:18px;line-height:28px;margin-top:20px;max-width:440px}
-.vyzkum__img{position:absolute;width:295px;bottom:-62px;left:calc(50% + 328px);pointer-events:none}
+.vyzkum__img{position:absolute;width:295px;bottom:-58px;z-index:2;left:calc(50% + 328px);pointer-events:none}
 
 /* ---------- MILNÍKY ---------- */
 .milniky{padding:120px 0}
 .milniky__img{width:336px;margin-top:216px}
-.milestone{display:grid;grid-template-columns:100px 1fr;column-gap:24px;border-top:1px solid var(--line);padding:20px 0 21px}
+.milestone{display:grid;grid-template-columns:100px 1fr;column-gap:24px;padding:20px 0 21px}
 .milestone b{font-size:28px;line-height:34px;font-weight:600;letter-spacing:-.4px}
 .milestone p{font-size:16px;line-height:24px;color:var(--text);padding-top:1px}
 
@@ -166,7 +169,7 @@ section{position:relative}
 .eu__head{display:flex;justify-content:space-between;align-items:flex-start;gap:32px}
 .eu__logo{width:334px;margin-top:10px}
 .projects{margin-top:64px}
-.project{display:grid;grid-template-columns:300px 1fr;column-gap:80px;border-top:1px solid var(--line);padding:24px 0}
+.project{display:grid;grid-template-columns:300px 1fr;column-gap:80px;padding:24px 0}
 .project__prog{font-size:12px;line-height:18px;font-weight:500;letter-spacing:.35px;color:var(--muted);text-transform:uppercase}
 .project h3{font-size:18px;line-height:24px;font-weight:600}
 .project p{margin-top:8px;font-size:14px;line-height:20px;color:var(--text)}
@@ -188,6 +191,36 @@ section{position:relative}
 .footer__bottom .lang button{color:#6b7178;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px;letter-spacing:.5px}
 .footer__bottom .lang button[aria-pressed="true"]{color:#aeb6bd}
 .footer__bottom .lang{gap:6px;color:#6b7178}
+
+
+/* ---------- LINES & BARS ---------- */
+.list li,.numlist li,.milestone,.project{background:linear-gradient(var(--lc,var(--line)),var(--lc,var(--line))) 0 0/100% 1px no-repeat}
+.step__body,.tech__card,.adv li,.finish__card{position:relative}
+.step__body::before,.tech__card::before,.adv li::before,.finish__card::before{content:"";position:absolute;left:0;right:0;top:0;height:var(--bh);background:var(--blue);transform-origin:left center}
+
+/* ---------- MOTION ---------- */
+:root{--ease:cubic-bezier(.16,.84,.24,1)}
+.progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:60;background:var(--blue);transform-origin:left;transform:scaleX(0);pointer-events:none}
+.nav{transition:box-shadow .2s,transform .45s var(--ease)}
+.nav.is-hidden{transform:translateY(-100%)}
+.fx .rv{opacity:0;transform:translateY(34px);transition:opacity 1s var(--ease) var(--d,0s),transform 1s var(--ease) var(--d,0s)}
+.fx .rv.in{opacity:1;transform:none}
+.fx .ln{background-size:0% 1px;transition:background-size 1.1s var(--ease) var(--d,0s)}
+.fx .ln.in{background-size:100% 1px}
+.fx .bar::before{transform:scaleX(0);transition:transform 1.1s var(--ease) calc(var(--d,0s) + .15s)}
+.fx .bar.in::before{transform:none}
+.fx .split .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.12em;margin-bottom:-.12em}
+.fx .split .w>span{display:inline-block;transform:translateY(110%);transition:transform 1s var(--ease) calc(var(--i,0) * 60ms + var(--d,0s))}
+.fx .split.in .w>span{transform:none}
+.fx .hero__bg{animation:heroZoom 2.6s var(--ease) both}
+@keyframes heroZoom{from{scale:1.14;filter:brightness(.6)}to{scale:1;filter:none}}
+.fx .step__icon img{transition:transform 1.2s var(--ease) .1s,opacity 1.2s var(--ease) .1s}
+.fx .step:not(.in) .step__icon img{transform:translateX(-30px) rotate(-4deg);opacity:0}
+.tech__card,.person,.finish__card,.alloy,.qrow{transition:transform .35s var(--ease),box-shadow .35s var(--ease),opacity 1s var(--ease) var(--d,0s)}
+.fx .tech__card.in:hover,.fx .person.in:hover,.fx .finish__card.in:hover,.fx .alloy.in:hover,.fx .qrow.in:hover{transform:translateY(-6px);box-shadow:0 18px 40px -18px rgba(23,35,45,.28);transition-delay:0s}
+.step__icon img{transition:transform .5s var(--ease)}
+.step:hover .step__icon img{transform:translateY(-6px) rotate(-2deg)}
+@media (prefers-reduced-motion:reduce){.progress{display:none}}
 
 /* ---------- RESPONSIVE ---------- */
 @media (max-width:1400px){
@@ -268,6 +301,7 @@ section{position:relative}
 </head>
 <body>
 
+<div class="progress" aria-hidden="true"></div>
 <header class="nav" id="top">
   <div class="nav__inner">
     <a class="nav__logo" href="#top" aria-label="GD Druckguss"><img src="assets/logo.svg" alt="GD Druckguss – Váš spolehlivý partner pro tlakové lití zinku" width="299" height="44"></a>
@@ -291,14 +325,14 @@ section{position:relative}
 <main>
 <!-- 1 · HERO -->
 <section class="hero">
-  <div class="hero__photo" role="img" aria-label="Detail tlakové licí formy"></div>
+  <div class="hero__photo" role="img" aria-label="Detail tlakové licí formy"><video class="hero__bg" data-hero-bg autoplay muted loop playsinline preload="auto" poster="assets/hero-poster.jpg" aria-hidden="true"><source src="assets/hero.mp4" type="video/mp4"></video></div>
   <div class="hero__content">
     <span class="badge" data-t="10">TLAKOVÉ LITÍ ZINKU · VODŇANY · OD 1991</span>
     <h1 data-t="11">Váš partner pro tlakové lití zinku</h1>
     <p class="hero__sub" data-t="12">Od návrhu až po hotový výrobek.</p>
   </div>
   <div class="hero__card">
-    <div class="stat"><strong data-t="13">30+ let</strong><span data-t="14">zkušeností s tlakovým litím zinku</span></div>
+    <div class="stat"><strong data-count data-t="13">30+ let</strong><span data-t="14">zkušeností s tlakovým litím zinku</span></div>
     <div class="stat"><strong data-t="15">Moderní</strong><span data-t="16">technologie a výrobní vybavení</span></div>
     <div class="stat"><strong data-t="17">Individuální</strong><span data-t="18">přístup ke každému projektu</span></div>
   </div>
@@ -356,7 +390,7 @@ section{position:relative}
     <div class="tech__grid">
       <div class="tech__card">
         <span class="tech__label" data-t="54">LICÍ STROJE</span>
-        <span class="tech__big">13</span>
+        <span class="tech__big" data-count>13</span>
         <p class="tech__desc" data-t="56">moderních licích strojů německého výrobce FRECH</p>
         <ul class="list list--lg list--dark"><li data-t="57">Uzavírací síla 20–80 tun</li></ul>
       </div>
@@ -373,7 +407,7 @@ section{position:relative}
 </section>
 
 <!-- FOTO – forma GD -->
-<div class="band" role="img" aria-label="Otevřená tlaková licí forma s logem GD"></div>
+<div class="band" role="img" aria-label="Otevřená tlaková licí forma s logem GD"><div class="band__bg" data-band-bg></div></div>
 
 <!-- 6 · NAŠE PŘEDNOSTI -->
 <section class="prednosti" id="o-firme">
@@ -411,7 +445,7 @@ section{position:relative}
     <div>
       <span class="eyebrow" data-t="92">POVRCHY</span><h2 class="h2" data-t="93">Povrchové úpravy</h2>
       <p class="lead" data-t="94">Povrchové úpravy zajišťujeme ve spolupráci s prověřenými a certifikovanými partnery.</p>
-      <img class="povrchy__img" src="assets/povrchy.png" alt="" width="281" height="256" loading="lazy">
+      <img class="povrchy__img" data-speed="-0.08" src="assets/povrchy.png" alt="" width="281" height="256" loading="lazy">
     </div>
     <div>
       <div class="finish">
@@ -443,7 +477,7 @@ section{position:relative}
     <div><span class="eyebrow" data-t="111">SPOLUPRÁCE</span><h2 class="h2" data-t="112">Výzkum a vývoj</h2></div>
     <div><p class="vyzkum__claim" data-t="113">Spolupracujeme s technickými univerzitami v České republice.</p><p class="vyzkum__text" data-t="114">Podílíme se na výzkumu a vývoji nových řešení v oblasti konstrukce forem, výrobních procesů a kvality odlitků.</p></div>
   </div>
-  <img class="vyzkum__img" src="assets/vyzkum.png" alt="" width="296" height="296" loading="lazy">
+  <img class="vyzkum__img" data-speed="-0.14" src="assets/vyzkum.png" alt="" width="296" height="296" loading="lazy">
 </section>
 
 <!-- 11 · STRATEGICKÉ MILNÍKY -->
@@ -451,7 +485,7 @@ section{position:relative}
   <div class="container cols">
     <div>
       <span class="eyebrow" data-t="115">HISTORIE</span><h2 class="h2" data-t="116">Strategické milníky</h2>
-      <img class="milniky__img" src="assets/milniky.png" alt="" width="337" height="304" loading="lazy">
+      <img class="milniky__img" data-speed="-0.1" src="assets/milniky.png" alt="" width="337" height="304" loading="lazy">
     </div>
     <div>
       <div class="milestone"><b>1991</b><p data-t="118">Erich Gräther zakládá společnost Gräther Druckguss GmbH v Donaueschingenu.</p></div>
@@ -535,6 +569,7 @@ section{position:relative}
 </footer>
 
 <script>
+window.afterLang=()=>{};
 const I18N = {"cz": ["Proces", "Technologie", "Povrchy", "Kvalita", "Výzkum", "O firmě", "Historie", "CZ", "· DE · EN", "Kontakt", "TLAKOVÉ LITÍ ZINKU · VODŇANY · OD 1991", "Váš partner pro tlakové lití zinku", "Od návrhu až po hotový výrobek.", "30+ let", "zkušeností s tlakovým litím zinku", "Moderní", "technologie a výrobní vybavení", "Individuální", "přístup ke každému projektu", "Komplexní řešení v oblasti tlakového lití zinku. Od technického poradenství a konstrukce forem přes výrobu odlitků až po povrchové úpravy a dokončovací operace.", "PROCES", "Od nápadu k výrobku", "01", "Analýza", "Posouzení vyrobitelnosti", "Optimalizace konstrukce", "Návrh technického a ekonomického řešení", "02", "Projekt", "Vývoj a konstrukce licí formy", "3D modelování a simulace", "Výroba a testování formy", "Příprava sériové výroby", "03", "Výroba", "Výroba zinkových odlitků do hmotnosti 750 g", "Ročně zpracováno více než 2 000 tun zinku", "Malosériová i velkosériová výroba", "Dokončovací operace", "Závitování", "Montáž", "Povrchové úpravy", "Logistika a expedice", "SUROVINY", "Materiál a používané slitiny", "Zinek od prověřených evropských dodavatelů", "Zpracováváme slitiny podle příslušných norem EN 1774 a EN 12844", "POUŽÍVANÉ SLITINY", "ZP 0410", "ZnAl4Cu1", "ZP 0430", "ZnAl4Cu3", "ZÁZEMÍ", "Technologie a výrobní vybavení", "LICÍ STROJE", "13", "moderních licích strojů německého výrobce FRECH", "Uzavírací síla 20–80 tun", "SEPARACE A OMÍLÁNÍ", "Kruhové vibrační stroje RÖSLER", "Separační bubny MTF", "Samostatná zařízení i separační linky", "TRYSKÁNÍ", "Tryskací zařízení TG-1", "PROČ MY", "Naše přednosti", "01", "Komplexní servis od návrhu po hotový výrobek", "02", "03", "Flexibilní výroba od menších až po velké miliónové série", "04", "Důraz na kvalitu a efektivitu", "05", "Více než 90 % dodávek realizujeme na náročném západoevropském trhu", "Více než 30 let zkušeností", "PŘÍPRAVA", "Vývoj  a konstrukce forem", "01", "Design a optimalizace návrhu odlitku", "02", "3D modely odlitků a forem v programu Solid Edge", "03", "Simulace plnění formy", "04", "Kompletní výkresová dokumentace", "05", "Detekce defektů pomocí CT", "06", "Výroba a testování forem", "07", "Příprava sériové výroby", "POVRCHY", "Povrchové úpravy", "Povrchové úpravy zajišťujeme ve spolupráci s prověřenými a certifikovanými partnery.", "Zinková pasivace s utěsněním", "Zvýšení korozní odolnosti", "Zlepšení vzhledu povrchu", "Galvanické niklování", "Zlepšení pohledových vlastností", "Možnost dosažení požadované elektrické vodivosti", "Využití mimo jiné v elektrotechnickém průmyslu", "Další povrchové úpravy dle individuálních požadavků zákazníka.", "STANDARDY", "Kvalita", "Důraz na kvalitu materiálů, stabilitu výroby a splnění technických požadavků zákazníků.", "Certifikovaný systém řízení kvality", "ISO 9001", "Systém environmentálního managementu", "ISO 14001", "Prověřené materiály a výrobní postupy", "SPOLUPRÁCE", "Výzkum a vývoj", "Spolupracujeme s technickými univerzitami v České republice.", "Podílíme se na výzkumu a vývoji nových řešení v oblasti konstrukce forem, výrobních procesů a kvality odlitků.", "HISTORIE", "Strategické milníky", "1991", "Erich Gräther zakládá společnost Gräther Druckguss GmbH v Donaueschingenu.", "1995", "Zahájení spolupráce Ivety Boskov s Gräther Druckguss GmbH.", "2000", "Iveta Boskov se stává jednatelkou nově založené české dceřiné společnosti Gräther-Tlakové lití s.r.o.", "2002", "Zahájení sériové produkce v nově vybudovaných výrobních prostorách.", "2008", "Iveta Boskov odkupuje 100% obchodní podíl německé i české společnosti.", "2016", "Přesun kompletního výrobního programu a technologií do ČR.", "2017", "Nová korporátní struktura a nové obchodní jméno GD Druckguss s.r.o.", "2021", "Strategický nákup pozemku pro další rozvoj společnosti.", "2025", "Rozšíření výrobních prostor, pokračující významné investice do automatizace a robotizace.", "KONTAKT", "Máte nový projekt?", "Hledáte partnera pro tlakové lití zinku? Zajistíme technický návrh, konstrukci formy a sériovou výrobu. Kontaktujte nás. Společně najdeme optimální řešení vašeho projektu.", "Iveta Boskov", "CEO / Majitelka", "+420 381 500 500 boskov@gd-group.cz", "Roman Kubeš", "CFO / Prokurista", "+420 381 500 500 kubes@gd-group.cz", "Václav Sochacký", "COO / Ředitel závodu", "+420 381 500 500 sochacky@gd-group.cz", "Ondřej Chudoba", "CSO / Obchodní manažer", "+420 733 526 051", "chudoba@gd-group.cz", "Barbora Marková", "HR / Personalistka", "+420 723 042 751", "markova@gd-group.cz", "DOTACE", "Projekty spolufinancované EU", "OP TECHNOLOGIE A APLIKACE PRO KONKURENCESCHOPNOST", "Využití pokročilých aditivních ocelí pro zefektivnění výroby tenkostěnných výrobků s nízkou uhlíkovou stopou", "Cílem projektu je výzkum a vývoj funkčních částí forem z materiálu Osprey MAR-60 v oblasti tvarově komplikovaných tenkostěnných zinkových odlitků s využitím moderních technologií aditivní výroby.", "OP TECHNOLOGIE A APLIKACE PRO KONKURENCESCHOPNOST", "Vývoj aditivního procesu zpracování nástrojových ocelí pro efektivní výrobu forem vysokotlakého lití zinkových slitin", "Cílem projektu je vytvořit prototyp komerčně plně využitelné aditivně vyrobené formy pro tlakové lití zinkových slitin s výrazným zvýšením efektivity lití.", "NÁRODNÍ PLÁN OBNOVY", "Cirkulární řešení ve společnosti GD Druckguss", "Cílem projektu je cirkulární řešení v podniku, konkrétně zavedení procesu recyklace zinkového výrobního odpadu.", "OP PODNIKÁNÍ A INOVACE PRO KONKURENCESCHOPNOST", "Návrh algoritmu pro rozměrovou analýzu odlitku", "Projekt je spolufinancován Evropským fondem pro regionální rozvoj a Ministerstvem průmyslu a obchodu.", "OP PODNIKÁNÍ A INOVACE PRO KONKURENCESCHOPNOST", "Úsporné licí technologie I.", "Cílem projektu je úspora energie prostřednictvím výměny stávajícího energeticky náročného licího stroje. Projekt je spolufinancován Evropským fondem pro regionální rozvoj a Ministerstvem průmyslu a obchodu.", "OP PODNIKÁNÍ A INOVACE PRO KONKURENCESCHOPNOST", "Aplikace aditivní technologie pro výrobu forem tlakového lití zinku", "Projekt je spolufinancován Evropským fondem pro regionální rozvoj a Ministerstvem průmyslu a obchodu.", "OP PODNIKÁNÍ A INOVACE PRO KONKURENCESCHOPNOST", "Energeticky úsporná opatření ve společnosti GD Druckguss s.r.o.", "Projekt je spolufinancován Evropským fondem pro regionální rozvoj a Ministerstvem průmyslu a obchodu.", "OP PODNIKÁNÍ A INOVACE PRO KONKURENCESCHOPNOST", "3D měření pro zvýšení kvality produkce ve společnosti GD Druckguss s.r.o.", "Projekt je spolufinancován Evropským fondem pro regionální rozvoj a Ministerstvem průmyslu a obchodu.", "Tlakové lití zinku od roku 1991.", "Radomilická [č. p.], 389 01 Vodňany", "FIRMA", "O firmě", "Historie", "Kariéra", "VÝROBA", "Kompetence", "Technologie", "Povrchy", "Výzkum", "DOKUMENTY", "ISO 9001", "ISO 14001", "Technický list", "GDPR", "[PUBLICITA EU]", "© 2026 GD Druckguss s.r.o. · IČO [DOPLNI", "CZ · DE · EN"], "de": ["Prozess", "Technologie", "Oberflächen", "Qualität", "Forschung", "Unternehmen", "Historie", "DE", "· CZ · EN", "Kontakt", "ZINKDRUCKGUSS · VODŇANY · SEIT 1991", "Ihr Partner für Zinkdruckguss", "Vom Entwurf bis zum fertigen Produkt.", "30+ Jahre", "Erfahrung im Zinkdruckguss", "Moderne", "Technik und Fertigungsanlagen", "Individuell", "auf jedes Projekt abgestimmt", "Komplettlösungen im Zinkdruckguss. Von der technischen Beratung und dem Formenbau über die Fertigung der Gussteile bis zur Oberflächenbehandlung und Nachbearbeitung.", "PROZESS", "Von der Idee zum Produkt", "01", "Analyse", "Prüfung der Herstellbarkeit", "Optimierung der Konstruktion", "Technisches und wirtschaftliches Konzept", "02", "Projekt", "Entwicklung und Konstruktion der Gussform", "3D-Modellierung und Simulation", "Fertigung und Prüfung der Form", "Vorbereitung der Serienfertigung", "03", "Fertigung", "Fertigung von Zinkgussteilen bis 750 g", "Über 2.000 Tonnen Zink pro Jahr verarbeitet", "Klein- und Großserienfertigung", "Nachbearbeitung", "Gewindeschneiden", "Montage", "Oberflächenbehandlung", "Logistik und Versand", "ROHSTOFFE", "Werkstoff und verwendete Legierungen", "Zink von bewährten europäischen Lieferanten", "Wir verarbeiten Legierungen nach EN 1774 und EN 12844", "VERWENDETE LEGIERUNGEN", "ZP 0410", "ZnAl4Cu1", "ZP 0430", "ZnAl4Cu3", "AUSSTATTUNG", "Technik und Fertigungsanlagen", "DRUCKGUSSMASCHINEN", "13", "moderne Druckgussmaschinen des deutschen Herstellers FRECH", "Schließkraft: 20–80 Tonnen", "SEPARIEREN UND GLEITSCHLEIFEN", "Rundvibratoren von RÖSLER", "Separiertrommeln von MTF", "Einzelgeräte und Separieranlagen", "STRAHLEN", "Strahlanlage TG-1", "WARUM WIR", "Unsere Stärken", "01", "Komplettservice vom Entwurf bis zum fertigen Produkt", "02", "03", "Flexible Fertigung von Kleinserien bis zu Millionenauflagen", "04", "Fokus auf Qualität und Effizienz", "05", "Über 90 % unserer Lieferungen gehen in den anspruchsvollen westeuropäischen Markt", "Über 30 Jahre Erfahrung", "VORBEREITUNG", "Entwicklung und Konstruktion von Formen", "01", "Entwurf und Optimierung des Gussteils", "02", "3D-Modelle von Gussteilen und Formen in Solid Edge", "03", "Simulation der Formfüllung", "04", "Vollständige Zeichnungsdokumentation", "05", "Fehlererkennung mittels CT", "06", "Fertigung und Prüfung der Formen", "07", "Vorbereitung der Serienfertigung", "OBERFLÄCHEN", "Oberflächen- behandlung", "Für die Oberflächenbehandlung arbeiten wir mit bewährten, zertifizierten Partnern zusammen.", "Zinkpassivierung mit Versiegelung", "Höhere Korrosionsbeständigkeit", "Verbessertes Oberflächenbild", "Galvanisches Vernickeln", "Verbesserte Optik", "Gewünschte elektrische Leitfähigkeit erreichbar", "Einsatz u. a. in der Elektroindustrie", "Weitere Oberflächenbehandlungen nach individuellen Kundenanforderungen.", "STANDARDS", "Qualität", "Im Fokus stehen hochwertige Materialien, stabile Produktionsprozesse und die technischen Anforderungen unserer Kunden.", "Zertifiziertes Qualitätsmanagementsystem", "ISO 9001", "Umweltmanagementsystem", "ISO 14001", "Bewährte Materialien und Fertigungsverfahren", "ZUSAMMENARBEIT", "Forschung und Entwicklung", "Wir arbeiten mit technischen Hochschulen in Tschechien zusammen.", "Wir beteiligen uns an der Forschung und Entwicklung neuer Lösungen für Formenkonstruktion, Fertigungsprozesse und Gussqualität.", "GESCHICHTE", "Strategische Meilensteine", "1991", "Erich Gräther gründet die Gräther Druckguss GmbH in Donaueschingen.", "1995", "Beginn der Zusammenarbeit von Iveta Boskov mit der Gräther Druckguss GmbH.", "2000", "Iveta Boskov wird Geschäftsführerin der neu gegründeten tschechischen Tochtergesellschaft Gräther-Tlakové lití s.r.o.", "2002", "Beginn der Serienproduktion in den neu errichteten Produktionsräumen.", "2008", "Iveta Boskov erwirbt 100 % der Anteile an beiden Gesellschaften in Deutschland und Tschechien.", "2016", "Verlagerung des gesamten Fertigungsprogramms und aller Technologien nach Tschechien.", "2017", "Neue Unternehmensstruktur und neuer Firmenname: GD Druckguss s.r.o.", "2021", "Strategischer Grundstückskauf zur weiteren Entwicklung des Unternehmens.", "2025", "Erweiterung der Produktionsflächen und weiterhin umfangreiche Investitionen in Automatisierung und Robotik.", "KONTAKT", "Haben Sie ein neues Projekt?", "Sie suchen einen Partner für Zinkdruckguss? Wir übernehmen die technische Planung, die Formenkonstruktion und die Serienfertigung. Sprechen Sie uns an. Gemeinsam finden wir die passende Lösung für Ihr Projekt.", "Iveta Boskov", "CEO / Inhaberin", "+420 381 500 500 boskov@gd-group.cz", "Roman Kubeš", "CFO / Prokurist", "+420 381 500 500 kubes@gd-group.cz", "Václav Sochacký", "COO / Werksleiter", "+420 381 500 500 sochacky@gd-group.cz", "Ondřej Chudoba", "CSO / Vertriebsleiter", "+420 733 526 051", "chudoba@gd-group.cz", "Barbora Marková", "HR / Personalreferentin", "+420 723 042 751", "markova@gd-group.cz", "FÖRDERUNG", "Von der EU kofinanzierte Projekte", "OP TECHNOLOGIEN UND ANWENDUNGEN FÜR WETTBEWERBSFÄHIGKEIT", "Einsatz fortschrittlicher Stähle für die additive Fertigung zur effizienteren Herstellung dünnwandiger Produkte mit geringem CO₂-Fußabdruck", "Ziel des Projekts ist es, Funktionsbauteile für Formen aus Osprey MAR-60 für geometrisch komplexe, dünnwandige Zinkgussteile zu erforschen und zu entwickeln. Dazu kommen moderne additive Fertigungsverfahren zum Einsatz.", "OP TECHNOLOGIEN UND ANWENDUNGEN FÜR WETTBEWERBSFÄHIGKEIT", "Entwicklung eines additiven Verfahrens zur Verarbeitung von Werkzeugstählen für die effiziente Herstellung von Druckgussformen für Zinklegierungen", "Ziel des Projekts ist der Prototyp einer additiv gefertigten, uneingeschränkt kommerziell einsetzbaren Form für den Druckguss von Zinklegierungen, die die Effizienz des Gießprozesses deutlich steigert.", "NATIONALER AUFBAUPLAN", "Kreislaufwirtschaft bei GD Druckguss", "Ziel des Projekts ist es, einen betrieblichen Stoffkreislauf durch die Einführung eines Recyclingverfahrens für zinkhaltige Produktionsabfälle zu schaffen.", "OP UNTERNEHMERTUM UND INNOVATION FÜR WETTBEWERBSFÄHIGKEIT", "Entwurf eines Algorithmus zur Maßanalyse von Gussteilen", "Das Projekt wird vom Europäischen Fonds für regionale Entwicklung und vom Ministerium für Industrie und Handel kofinanziert.", "OP UNTERNEHMERTUM UND INNOVATION FÜR WETTBEWERBSFÄHIGKEIT", "Energiesparende Gießtechnik I", "Ziel des Projekts ist die Energieeinsparung durch den Austausch einer bestehenden Gießmaschine mit hohem Energieverbrauch. Das Projekt wird vom Europäischen Fonds für regionale Entwicklung und vom Ministerium für Industrie und Handel kofinanziert.", "OP UNTERNEHMERTUM UND INNOVATION FÜR WETTBEWERBSFÄHIGKEIT", "Einsatz additiver Fertigung zur Herstellung von Formen für den Zinkdruckguss", "Das Projekt wird vom Europäischen Fonds für regionale Entwicklung und vom Ministerium für Industrie und Handel kofinanziert.", "OP UNTERNEHMERTUM UND INNOVATION FÜR WETTBEWERBSFÄHIGKEIT", "Energiesparmaßnahmen bei GD Druckguss s.r.o.", "Das Projekt wird vom Europäischen Fonds für regionale Entwicklung und vom Ministerium für Industrie und Handel kofinanziert.", "OP UNTERNEHMERTUM UND INNOVATION FÜR WETTBEWERBSFÄHIGKEIT", "3D-Messtechnik zur Steigerung der Produktionsqualität bei GD Druckguss s.r.o.", "Das Projekt wird vom Europäischen Fonds für regionale Entwicklung und vom Ministerium für Industrie und Handel kofinanziert.", "Zinkdruckguss seit 1991.", "Radomilická [Hausnummer], 389 01 Vodňany", "UNTERNEHMEN", "Über uns", "Historie", "Karriere", "FERTIGUNG", "Kompetenzen", "Technologie", "Oberflächen", "Forschung", "DOKUMENTE", "ISO 9001", "ISO 14001", "Technisches Datenblatt", "DSGVO", "[EU-FÖRDERHINWEIS]", "© 2026 GD Druckguss s.r.o. · IČO [DOPLNI", "DE · CZ · EN"], "en": ["Process", "Technology", "Finishes", "Quality", "Research", "About", "History", "EN", "· DE · CZ", "Contact", "ZINC DIE CASTING · VODŇANY · SINCE 1991", "Your partner in zinc die casting", "From design to finished product.", "30+ years", "of zinc die casting experience", "Modern", "technology and production equipment", "Tailored", "solutions for every project", "Complete zinc die casting services, from technical consulting and die design to casting, surface treatments and finishing operations.", "PROCESS", "From idea to finished product", "01", "Analysis", "Manufacturability assessment", "Design optimisation", "Technical and cost proposal", "02", "Project development", "Die development and design", "3D modelling and simulation", "Die manufacturing and testing", "Series production preparation", "03", "Production", "Zinc castings weighing up to 750 g", "Over 2,000 tonnes of zinc processed annually", "Small- and large-batch production", "Finishing operations", "Threading", "Assembly", "Surface treatments", "Logistics and shipping", "RAW MATERIALS", "Materials and alloys", "Zinc from trusted European suppliers", "We process alloys in accordance with EN 1774 and EN 12844.", "ALLOYS WE USE", "ZP 0410", "ZnAl4Cu1", "ZP 0430", "ZnAl4Cu3", "FACILITIES", "Technology and production equipment", "DIE CASTING MACHINES", "13", "modern die casting machines from German manufacturer FRECH", "Clamping force: 20–80 tonnes", "SEPARATION AND TUMBLING", "RÖSLER round vibratory machines", "MTF separation drums", "Standalone units and separation lines", "SHOT BLASTING", "TG-1 blasting machine", "WHY CHOOSE US", "Our strengths", "01", "Full service from design to finished product", "02", "03", "Flexible production, from small batches to runs of millions", "04", "Focus on quality and efficiency", "05", "Over 90% of our deliveries go to the demanding Western European market", "More than 30 years of experience", "PREPARATION", "Die development and design", "01", "Casting design and optimisation", "02", "3D models of castings and dies in Solid Edge", "03", "Die filling simulation", "04", "Complete engineering drawings", "05", "CT-based defect detection", "06", "Die manufacturing and testing", "07", "Series production preparation", "FINISHES", "Surface treatments", "We work with trusted, certified partners to provide surface treatments.", "Zinc passivation with sealing", "Increased corrosion resistance", "Improved surface appearance", "Nickel electroplating", "Improved visual appearance", "Can achieve the required electrical conductivity", "Used in the electrical engineering industry and other sectors", "Other surface treatments are available to meet specific customer requirements.", "STANDARDS", "Quality", "We focus on material quality, consistent production and meeting customer specifications.", "Certified quality management system", "ISO 9001", "Environmental management system", "ISO 14001", "Proven materials and production processes", "COLLABORATION", "Research and development", "We work with technical universities in the Czech Republic.", "We help develop new approaches to die design, production processes and casting quality.", "HISTORY", "Strategic milestones", "1991", "Erich Gräther founds Gräther Druckguss GmbH in Donaueschingen.", "1995", "Iveta Boskov begins working with Gräther Druckguss GmbH.", "2000", "Iveta Boskov becomes managing director of the newly established Czech subsidiary, Gräther-Tlakové lití s.r.o.", "2002", "Series production begins at the newly built manufacturing facility.", "2008", "Iveta Boskov acquires a 100% stake in both the German and Czech companies.", "2016", "All production lines and technology are moved to the Czech Republic.", "2017", "The company adopts a new corporate structure and a new name: GD Druckguss s.r.o.", "2021", "The company purchases land for future expansion.", "2025", "The company expands its production facilities and continues to invest heavily in automation and robotics.", "CONTACT", "Have a new project?", "Looking for a zinc die casting partner? We can handle engineering design, die design and series production. Get in touch and we’ll find the right solution for your project.", "Iveta Boskov", "CEO / Owner", "+420 381 500 500 boskov@gd-group.cz", "Roman Kubeš", "CFO / Commercial Proxy", "+420 381 500 500 kubes@gd-group.cz", "Václav Sochacký", "COO / Plant Director", "+420 381 500 500 sochacky@gd-group.cz", "Ondřej Chudoba", "CSO / Sales Manager", "+420 733 526 051", "chudoba@gd-group.cz", "Barbora Marková", "HR / HR Specialist", "+420 723 042 751", "markova@gd-group.cz", "FUNDING", "EU co-funded projects", "OP TECHNOLOGIES AND APPLICATIONS FOR COMPETITIVENESS", "Using advanced steels for additive manufacturing to produce low-carbon-footprint thin-walled parts more efficiently", "The project uses advanced additive manufacturing to research and develop functional die parts made from Osprey MAR-60 for complex thin-walled zinc castings.", "OP TECHNOLOGIES AND APPLICATIONS FOR COMPETITIVENESS", "Developing an additive process for tool steels to make dies efficiently for high-pressure zinc alloy casting", "The project aims to build a commercially viable prototype of an additively manufactured die that makes zinc alloy die casting significantly more efficient.", "NATIONAL RECOVERY PLAN", "Circular solutions at GD Druckguss", "The project introduces a circular approach at the company by establishing a process for recycling zinc production waste.", "OP ENTERPRISE AND INNOVATION FOR COMPETITIVENESS", "Designing an algorithm for dimensional analysis of castings", "The project is co-funded by the European Regional Development Fund and the Ministry of Industry and Trade.", "OP ENTERPRISE AND INNOVATION FOR COMPETITIVENESS", "Energy-efficient casting technologies I", "The project aims to save energy by replacing an existing energy-intensive casting machine. The project is co-funded by the European Regional Development Fund and the Ministry of Industry and Trade.", "OP ENTERPRISE AND INNOVATION FOR COMPETITIVENESS", "Using additive manufacturing to produce zinc die casting dies", "The project is co-funded by the European Regional Development Fund and the Ministry of Industry and Trade.", "OP ENTERPRISE AND INNOVATION FOR COMPETITIVENESS", "Energy-saving measures at GD Druckguss s.r.o.", "The project is co-funded by the European Regional Development Fund and the Ministry of Industry and Trade.", "OP ENTERPRISE AND INNOVATION FOR COMPETITIVENESS", "3D measurement to improve production quality at GD Druckguss s.r.o.", "The project is co-funded by the European Regional Development Fund and the Ministry of Industry and Trade.", "Zinc die casting since 1991.", "Radomilická [building no.], 389 01 Vodňany", "COMPANY", "About us", "History", "Careers", "PRODUCTION", "Capabilities", "Technology", "Finishes", "Research", "DOCUMENTS", "ISO 9001", "ISO 14001", "Technical data sheet", "GDPR", "[EU FUNDING ACKNOWLEDGEMENT]", "© 2026 GD Druckguss s.r.o. · IČO [DOPLNI", "EN · DE · CZ"]};
 const LANGS = ['cz','de','en'];
 const HTML_LANG = {cz:'cs',de:'de',en:'en'};
@@ -550,6 +585,7 @@ function setLang(lang){
   });
   document.documentElement.lang = HTML_LANG[lang];
   document.querySelectorAll('[data-lang-switch] button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.lang===lang));
+  window.afterLang();
   try{ localStorage.setItem('gd-lang', lang); }catch(e){}
   if(location.hash.slice(1)!==lang && LANGS.includes(location.hash.slice(1)||'') ) history.replaceState(null,'','#'+lang);
 }
@@ -574,6 +610,94 @@ const nav=document.querySelector('.nav'), toggle=document.querySelector('.nav__t
 addEventListener('scroll',()=>nav.classList.toggle('is-scrolled',scrollY>4),{passive:true});
 toggle.addEventListener('click',()=>{const o=nav.classList.toggle('is-open');toggle.setAttribute('aria-expanded',o);});
 document.querySelectorAll('.nav__links a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('is-open');toggle.setAttribute('aria-expanded',false);}));
+
+// ---------- MOTION ----------
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const heroVid=document.querySelector('video.hero__bg');
+if(heroVid){ if(reduce){heroVid.removeAttribute('autoplay');heroVid.pause();} else { const pl=heroVid.play(); if(pl&&pl.catch) pl.catch(()=>{}); }
+  // pause when hero is off-screen to save CPU
+  if('IntersectionObserver' in window) new IntersectionObserver(([e])=>{ if(reduce) return; e.isIntersecting?heroVid.play().catch(()=>{}):heroVid.pause(); }).observe(heroVid.parentElement); }
+const fx = !reduce && 'IntersectionObserver' in window;
+const $$ = (q,r=document)=>[...r.querySelectorAll(q)];
+
+function splitWords(el){
+  el.classList.add('split');
+  let i=0;
+  [...el.childNodes].forEach(node=>{
+    if(node.nodeType!==3) return;
+    const frag=document.createDocumentFragment();
+    node.textContent.split(/(\s+)/).forEach(part=>{
+      if(!part) return;
+      if(/^\s+$/.test(part)){frag.appendChild(document.createTextNode(' '));return;}
+      const w=document.createElement('span'); w.className='w';
+      const inner=document.createElement('span'); inner.textContent=part; inner.style.setProperty('--i',i++);
+      w.appendChild(inner); frag.appendChild(w);
+    });
+    node.replaceWith(frag);
+  });
+}
+const SPLIT='.hero h1, .h2';
+window.afterLang = ()=>{ if(fx) $$(SPLIT).forEach(splitWords); };
+
+if(fx){
+  document.documentElement.classList.add('fx');
+  const groups = [
+    ['.hero .badge, .hero__sub, .hero__card .stat, .intro p','rv'],
+    ['.sec-head .eyebrow, .cols > div > .eyebrow, .kontakt__head .lead, .lead, .alloys-label, .finish__note','rv'],
+    ['.step, .alloy, .tech__card, .adv li, .finish__card, .qrow, .vyzkum__claim, .vyzkum__text, .person, .eu__logo, .footer__brand, .footer__col, .footer__eu','rv'],
+    ['.list li, .numlist li, .milestone, .project','rv ln'],
+    ['.step__body, .tech__card, .adv li, .finish__card','bar'],
+    [SPLIT,'']
+  ];
+  groups.forEach(([q,c])=>$$(q).forEach(el=>c && el.classList.add(...c.split(' '))));
+  // stagger siblings
+  const seen=new Set();
+  $$('.rv, .bar').forEach(el=>{
+    const p=el.parentElement; if(seen.has(p)) return; seen.add(p);
+    [...p.children].filter(c=>c.classList.contains('rv')||c.classList.contains('bar')).forEach((c,i)=>c.style.setProperty('--d',Math.min(i*0.08,0.6)+'s'));
+  });
+  $$('.hero h1').forEach(h=>h.style.setProperty('--d','.25s'));
+  $$('.hero .badge').forEach(b=>b.style.setProperty('--d','.1s'));
+  $$('.hero__sub').forEach(b=>b.style.setProperty('--d','.65s'));
+  $$('.hero__card .stat').forEach((s,i)=>s.style.setProperty('--d',(0.8+i*0.12)+'s'));
+  afterLang();
+
+  const io=new IntersectionObserver(entries=>entries.forEach(e=>{
+    if(!e.isIntersecting) return;
+    e.target.classList.add('in'); io.unobserve(e.target);
+    $$('[data-count]',e.target).concat(e.target.matches('[data-count]')?[e.target]:[]).forEach(countUp);
+  }),{rootMargin:'0px 0px -8% 0px',threshold:0.12});
+  $$('.rv, .bar, .split, [data-count]').forEach(el=>io.observe(el));
+}
+
+function countUp(el){
+  if(el.dataset.done) return; el.dataset.done=1;
+  const m=el.textContent.match(/^(\d+)(.*)$/s); if(!m) return;
+  const end=+m[1], rest=m[2], t0=performance.now(), dur=1400;
+  const step=t=>{const k=Math.min((t-t0)/dur,1), e=1-Math.pow(1-k,4);
+    el.textContent=Math.round(end*e)+rest; if(k<1) requestAnimationFrame(step);};
+  requestAnimationFrame(step);
+}
+
+// parallax + progress + hide-on-scroll nav
+const heroBg=document.querySelector('[data-hero-bg]'), bandBg=document.querySelector('[data-band-bg]'), band=document.querySelector('.band');
+const px=$$('[data-speed]'), bar=document.querySelector('.progress');
+let lastY=scrollY, ticking=false;
+function frame(){
+  ticking=false;
+  const y=scrollY, vh=innerHeight, max=document.documentElement.scrollHeight-vh;
+  bar.style.transform=`scaleX(${max>0?y/max:0})`;
+  if(!nav.classList.contains('is-open')) nav.classList.toggle('is-hidden', y>lastY && y>400);
+  lastY=y;
+  if(reduce) return;
+  if(heroBg && y<vh*1.2) heroBg.style.transform=`translate3d(0,${y*0.35}px,0)`;
+  if(bandBg){const r=band.getBoundingClientRect(); if(r.bottom>0&&r.top<vh){const c=(r.top+r.height/2-vh/2)/vh; bandBg.style.transform=`translate3d(0,${(-c*180).toFixed(1)}px,0)`;}}
+  px.forEach(el=>{const r=el.parentElement.getBoundingClientRect(); if(r.bottom<-200||r.top>vh+200) return;
+    const c=(r.top+r.height/2-vh/2); el.style.transform=`translate3d(0,${(c*+el.dataset.speed).toFixed(1)}px,0)`;});
+}
+addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(frame);}},{passive:true});
+addEventListener('resize',frame);
+frame();
 </script>
 </body>
 </html>
